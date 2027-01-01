@@ -6,7 +6,7 @@ import QuizView from './components/QuizView';
 import ScanningView from './components/ScanningView';
 import ResultView from './components/ResultView';
 import RecentActivity from './components/RecentActivity';
-import GroupNotification from './components/GroupNotification';
+import TelegramDailyPopup from './components/TelegramDailyPopup';
 import { COUNTRIES } from './constants';
 import { SupportedLanguage, detectLanguage } from './translations';
 import { AdManager, ADS, canShowAd, recordAdImpression } from './ads';
@@ -126,7 +126,8 @@ const App: React.FC = () => {
       <RecentActivity />
 
       {/* New Group Notification */}
-      <GroupNotification lang={lang} />
+      {/* Daily Telegram popup: first visit each day, above all ads */}
+      <TelegramDailyPopup />
 
       {/* Global ads: pop-unders, social bars (all disabled in ads/config.ts for now) */}
       <AdManager placement="global" />
@@ -138,21 +139,6 @@ const App: React.FC = () => {
         </div>
       </div>
 
-      {/* Sticky Telegram Button - Right Side and Raised above the group notification */}
-      <a 
-        href="https://t.me/beaifuloul" 
-        target="_blank" 
-        rel="noopener noreferrer"
-        className="fixed bottom-32 right-4 md:bottom-36 md:right-6 z-50 bg-[#0088cc] text-white w-12 h-12 md:w-14 md:h-14 rounded-full shadow-2xl flex items-center justify-center text-xl md:text-2xl transition-all duration-300 hover:scale-110 active:scale-95 group overflow-hidden"
-        title="Join our Telegram"
-      >
-        <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-        <i className="fa-brands fa-telegram animate-bounce-subtle"></i>
-        <div className="absolute -top-0.5 -right-0.5 md:-top-1 md:-right-1 flex h-3.5 w-3.5 md:h-4 md:w-4">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-          <span className="relative inline-flex rounded-full h-3.5 w-3.5 md:h-4 md:w-4 bg-red-500"></span>
-        </div>
-      </a>
 
       <Footer />
     </div>

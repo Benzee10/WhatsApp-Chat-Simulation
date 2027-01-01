@@ -4,6 +4,16 @@
 export const MESSAGE_INVITE_LINK = "https://lovelydates.short.gy/rdgHt1";
 export const FREE_DAILY_GENERATIONS = 20;
 
+/**
+ * Daily Telegram popup (first visit each day, rendered above all ads).
+ * Add image URLs to `images` - one is picked at random each time it shows.
+ * The popup stays hidden while the list is empty.
+ */
+export const TELEGRAM_POPUP = {
+  link: 'https://t.me/xclipv',
+  images: [] as string[],
+};
+
 export const COUNTRIES = [
   { code: 'ZA', name: 'South Africa', flag: '🇿🇦', phoneCode: '27', city: 'Johannesburg' },
   { code: 'NG', name: 'Nigeria', flag: '🇳🇬', phoneCode: '234', city: 'Lagos' },
