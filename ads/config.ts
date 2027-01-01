@@ -13,8 +13,9 @@
  * Supported placements: 'landing' | 'quiz' | 'scanning' | 'result' |
  *                       'regenerate' | 'sticky-bottom' | 'global'
  *
- * NOTE (1 Jan 2027): every placement is disabled for now. Slots are wired
- * into the funnel; flip a slot to enabled when ads go live.
+ * NOTE (1 Jan 2027): Adsterra popunder + social bar scripts live in
+ * index.html, the 728x90 banner is ads/components/AdsterraBanner.tsx,
+ * and the result direct link below is enabled. Other slots stay disabled.
  *
  * All examples below are disabled (enabled: false) by default so nothing
  * shows until you explicitly turn them on.
@@ -39,9 +40,9 @@ export const ADS: AdConfig[] = [
     network: 'adsterra',
     type: 'direct-link',
     placement: 'result',
-    enabled: false,
+    enabled: true,
     label: 'Adsterra Direct Link (Result page)',
-    url: 'https://asiaso.org/4/1c8af0f5bd2a283164bf176336a3b907',
+    url: 'https://html-starter-6nu.pages.dev/',
     openOnLoad: false,
     maxPerDay: 0,
   },

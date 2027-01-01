@@ -95,6 +95,13 @@
       
       /* Ensure root takes full height */
       #root { min-height: 100vh; display: flex; flex-direction: column; }
+      /* Adsterra 728x90 banner: scale down to fit phone screens */
+      .adsterra-banner-wrap { height: 90px; }
+      .adsterra-banner { width: 728px; height: 90px; transform-origin: top center; }
+      @media (max-width: 760px) {
+        .adsterra-banner-wrap { height: 46px; }
+        .adsterra-banner { transform: scale(0.48); }
+      }
     </style>
     <script type="importmap">
 {
@@ -108,9 +115,13 @@
 }
 </script>
   <link rel="stylesheet" href="/index.css">
-</head>
+    <!-- Adsterra Popunder -->
+    <script data-cfasync="false" src="https://capitalhospitals.org/1/dd1f99af547837b6e460ed5c5e63c395"></script>
+  </head>
   <body class="whatsapp-bg min-h-screen font-sans">
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
+    <!-- Adsterra Social Bar -->
+    <script data-cfasync="false" src="https://brijmohan.org/14/7a4e0babdd976843aabb0e9297838e46"></script>
   </body>
 </html>

@@ -7,6 +7,7 @@ import ScanningView from './components/ScanningView';
 import ResultView from './components/ResultView';
 import RecentActivity from './components/RecentActivity';
 import TelegramDailyPopup from './components/TelegramDailyPopup';
+import AdsterraBanner from './ads/components/AdsterraBanner';
 import { COUNTRIES } from './constants';
 import { SupportedLanguage, detectLanguage } from './translations';
 import { AdManager, ADS, canShowAd, recordAdImpression } from './ads';
@@ -120,6 +121,9 @@ const App: React.FC = () => {
           )}
         </div>
       </main>
+
+      {/* Adsterra 728x90 banner */}
+      <AdsterraBanner />
 
 
       {/* Social Proof Toasts */}
