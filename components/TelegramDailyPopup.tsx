@@ -6,7 +6,7 @@ import { TELEGRAM_POPUP } from '../constants';
  * Rendered at the highest z-index so it sits above every ad placement
  * and can be clicked without ads disturbing the visitor.
  * A random image from TELEGRAM_POPUP.images is used each time it pops up,
- * blurred down to roughly 30% clarity as a teaser.
+ * lightly blurred so the picture is visible but soft.
  * Stays hidden until at least one image URL is configured.
  */
 
@@ -82,8 +82,8 @@ const TelegramDailyPopup: React.FC = () => {
             <img
               src={image}
               alt="Join us on Telegram"
-              className="w-full aspect-[4/5] object-cover scale-110"
-              style={{ filter: 'blur(22px)' }}
+              className="w-full aspect-[4/5] object-cover scale-105"
+              style={{ filter: 'blur(6px)' }}
             />
           </div>
         </a>
