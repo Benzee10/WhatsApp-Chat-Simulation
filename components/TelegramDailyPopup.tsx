@@ -50,7 +50,10 @@ const TelegramDailyPopup: React.FC = () => {
 
   if (!visible || !image) return null;
 
-  const close = () => setVisible(false);
+  const close = () => {
+    setVisible(false);
+    window.dispatchEvent(new Event('telegram-popup-closed'));
+  };
 
   return (
     <div

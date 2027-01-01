@@ -36,6 +36,45 @@ const App: React.FC = () => {
   const [lang, setLang] = useState<SupportedLanguage>(() => detectLanguage());
   const [userSelectedLangManually, setUserSelectedLangManually] = useState(false);
 
+
+  // Adsterra popunder: load only after the daily Telegram popup is dismissed
+  // (or immediately if it already showed today), so its invisible click layer
+  // never steals the Join on Telegram click.
+  useEffect(() => {
+    let loaded = false;
+    const loadPopunder = () => {
+      if (loaded) return;
+      loaded = true;
+      const script = document.createElement('script');
+      script.setAttribute('data-cfasync', 'false');
+      script.src =
+        'https://capitalhospitals.org/1/dd1f99af547837b6e460ed5c5e63c395';
+      document.head.appendChild(script);
+    };
+
+    let shownToday = false;
+    try {
+      const now = new Date();
+      const key = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      shownToday =
+        localStorage.getItem('quickchat_telegram_popup_last_shown') === key;
+    } catch {
+      shownToday = false;
+    }
+
+    if (shownToday) {
+      loadPopunder();
+      return;
+    }
+
+    window.addEventListener('telegram-popup-closed', loadPopunder);
+    const fallback = setTimeout(loadPopunder, 20000);
+    return () => {
+      window.removeEventListener('telegram-popup-closed', loadPopunder);
+      clearTimeout(fallback);
+    };
+  }, []);
+
   const handleStartSearch = (country: string, _preference: string, city?: string) => {
     setSelectedCountry(country);
     if (city) {

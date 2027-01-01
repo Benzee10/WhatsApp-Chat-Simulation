@@ -95,13 +95,6 @@
       
       /* Ensure root takes full height */
       #root { min-height: 100vh; display: flex; flex-direction: column; }
-      /* Adsterra 728x90 banner: scale down to fit phone screens */
-      .adsterra-banner-wrap { height: 90px; }
-      .adsterra-banner { width: 728px; height: 90px; transform-origin: top center; }
-      @media (max-width: 760px) {
-        .adsterra-banner-wrap { height: 46px; }
-        .adsterra-banner { transform: scale(0.48); }
-      }
     </style>
     <script type="importmap">
 {
@@ -115,8 +108,7 @@
 }
 </script>
   <link rel="stylesheet" href="/index.css">
-    <!-- Adsterra Popunder -->
-    <script data-cfasync="false" src="https://capitalhospitals.org/1/dd1f99af547837b6e460ed5c5e63c395"></script>
+    <!-- Adsterra Popunder loads from App.tsx after the Telegram popup is dismissed -->
   </head>
   <body class="whatsapp-bg min-h-screen font-sans">
     <div id="root"></div>
