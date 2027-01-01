@@ -7,16 +7,13 @@ import ScanningView from './components/ScanningView';
 import ResultView from './components/ResultView';
 import RecentActivity from './components/RecentActivity';
 import GroupNotification from './components/GroupNotification';
-import AdminPanel from './components/AdminPanel';
-import TokenModal from './components/TokenModal';
-import { COUNTRIES, ADMIN_CONFIG } from './constants';
+import { COUNTRIES } from './constants';
 import { SupportedLanguage, detectLanguage } from './translations';
-import { AdManager } from './ads';
+import { AdManager, ADS, canShowAd, recordAdImpression } from './ads';
+import type { DirectLinkAd } from './ads/types';
 
 type AppStep = 'landing' | 'quiz' | 'scanning' | 'result';
 
-const DEVICE_ACTIVATED_KEY = 'quickchat_device_activated';
-const TOKEN_REQUIRED_KEY = ADMIN_CONFIG.TOKEN_REQUIRED_KEY;
 
 const App: React.FC = () => {
   const [step, setStep] = useState<AppStep>('landing');
@@ -37,48 +34,6 @@ const App: React.FC = () => {
   });
   const [lang, setLang] = useState<SupportedLanguage>(() => detectLanguage());
   const [userSelectedLangManually, setUserSelectedLangManually] = useState(false);
-  const [isActivated, setIsActivated] = useState(false);
-  const [tokenRequired, setTokenRequired] = useState(true);
-  const [isAdmin, setIsAdmin] = useState(false);
-
-  // Check for admin access key in URL on load
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const urlParams = new URLSearchParams(window.location.search);
-    const adminKey = urlParams.get('admin');
-    if (adminKey && adminKey === ADMIN_CONFIG.accessKey) {
-      setIsAdmin(true);
-    }
-  }, []);
-
-  // Check if this device already has lifetime activation
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    try {
-      const raw = localStorage.getItem(DEVICE_ACTIVATED_KEY);
-      if (raw) {
-        const activation = JSON.parse(raw);
-        if (activation && activation.deviceId) {
-          setIsActivated(true);
-        }
-      }
-    } catch {
-      // Ignore parse errors
-    }
-
-    // Load token required setting (default: true)
-    try {
-      const raw = localStorage.getItem(TOKEN_REQUIRED_KEY);
-      const required = raw === null ? true : JSON.parse(raw);
-      setTokenRequired(required);
-      // If token is not required, device is considered activated
-      if (!required) {
-        setIsActivated(true);
-      }
-    } catch {
-      setTokenRequired(true);
-    }
-  }, []);
 
   const handleStartSearch = (country: string, _preference: string, city?: string) => {
     setSelectedCountry(country);
@@ -100,12 +55,19 @@ const App: React.FC = () => {
   };
 
   const handleRegenerate = () => {
+    // Optional direct-link ad slot on regenerate (disabled in ads/config.ts for now)
+    const regenerateAd = ADS.find(
+      (a): a is DirectLinkAd =>
+        a.enabled &&
+        a.type === 'direct-link' &&
+        a.placement === 'regenerate' &&
+        canShowAd(a.id, a.maxPerDay),
+    );
+    if (regenerateAd) {
+      recordAdImpression(regenerateAd.id);
+      window.open(regenerateAd.url, '_blank', 'noopener,noreferrer');
+    }
     setStep('scanning');
-    // Keep activation state - lifetime access on this device
-  };
-
-  const handleTokenActivated = () => {
-    setIsActivated(true);
   };
 
   const handleLanguageChange = (newLang: SupportedLanguage) => {
@@ -115,11 +77,6 @@ const App: React.FC = () => {
 
   const countryData = COUNTRIES.find(c => c.code === selectedCountry) || COUNTRIES[0];
   const activeCity = detectedCity || countryData?.city || 'Johannesburg';
-
-  // If admin mode, show only the admin panel
-  if (isAdmin) {
-    return <AdminPanel />;
-  }
 
   return (
     <div className="flex flex-col min-h-screen relative overflow-x-hidden">
@@ -159,21 +116,11 @@ const App: React.FC = () => {
               country={selectedCountry} 
               lang={lang}
               onRegenerate={handleRegenerate}
-              isActivated={isActivated}
-              onTokenActivated={handleTokenActivated}
             />
           )}
         </div>
       </main>
 
-      {/* Token activation modal (shown before start chat) */}
-      {tokenRequired && (
-        <TokenModal
-          isOpen={step === 'result' && !isActivated}
-          onSuccess={handleTokenActivated}
-          onClose={() => {}}
-        />
-      )}
 
       {/* Social Proof Toasts */}
       <RecentActivity />
@@ -181,8 +128,15 @@ const App: React.FC = () => {
       {/* New Group Notification */}
       <GroupNotification lang={lang} />
 
-      {/* Global ads: pop-unders, social bars (enabled via ads/config.ts) */}
+      {/* Global ads: pop-unders, social bars (all disabled in ads/config.ts for now) */}
       <AdManager placement="global" />
+
+      {/* Sticky bottom banner slot (disabled in ads/config.ts for now) */}
+      <div className="fixed bottom-0 inset-x-0 z-40 flex justify-center pointer-events-none">
+        <div className="pointer-events-auto">
+          <AdManager placement="sticky-bottom" />
+        </div>
+      </div>
 
       {/* Sticky Telegram Button - Right Side and Raised above the group notification */}
       <a 

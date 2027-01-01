@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { SupportedLanguage, TRANSLATIONS } from '../translations';
+import { AdManager } from '../ads';
 
 interface ScanningViewProps {
   onComplete: () => void;
@@ -95,6 +96,9 @@ const ScanningView: React.FC<ScanningViewProps> = ({ onComplete, city, lang = 'e
         <p className="text-teal-600 font-bold h-6 text-sm md:text-base truncate">{currentText}</p>
       </div>
       
+      {/* Scanning banner slot (disabled in ads/config.ts for now) */}
+      <AdManager placement="scanning" />
+
       <p className="text-gray-400 text-[10px] md:text-xs mt-6 md:mt-8 italic uppercase tracking-widest">{t.scanning.privacyProtected}</p>
     </div>
   );

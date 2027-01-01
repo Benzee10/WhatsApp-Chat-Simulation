@@ -16,7 +16,14 @@ export type AdNetwork =
 
 export type AdType = 'direct-link' | 'pop-under' | 'banner' | 'social-bar';
 
-export type AdPlacement = 'result' | 'landing' | 'scanning' | 'global';
+export type AdPlacement =
+  | 'landing'
+  | 'quiz'
+  | 'scanning'
+  | 'result'
+  | 'regenerate'
+  | 'sticky-bottom'
+  | 'global';
 
 /** Shared fields every ad config has */
 export interface BaseAd {

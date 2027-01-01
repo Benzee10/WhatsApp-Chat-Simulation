@@ -4,13 +4,17 @@
  * PASTE YOUR AD CODES HERE
  * ============================================================================
  *
- * Each entry in the ADS array is one ad. Edit the fields, set `enabled: true`,
+ * Each entry in the ADS array is one ad. Edit the fields, set `enabled: false`,
  * and paste your network-provided URLs / scripts where indicated.
  *
  * Supported types: 'direct-link' | 'pop-under' | 'banner' | 'social-bar'
  * Supported networks: 'adsterra' | 'monetag' | 'admaven' | 'popads' |
  *                     'propeller' | 'custom' | 'other'
- * Supported placements: 'result' | 'landing' | 'scanning' | 'global'
+ * Supported placements: 'landing' | 'quiz' | 'scanning' | 'result' |
+ *                       'regenerate' | 'sticky-bottom' | 'global'
+ *
+ * NOTE (1 Jan 2027): every placement is disabled for now. Slots are wired
+ * into the funnel; flip a slot to enabled when ads go live.
  *
  * All examples below are disabled (enabled: false) by default so nothing
  * shows until you explicitly turn them on.
@@ -35,7 +39,7 @@ export const ADS: AdConfig[] = [
     network: 'adsterra',
     type: 'direct-link',
     placement: 'result',
-    enabled: true,
+    enabled: false,
     label: 'Adsterra Direct Link (Result page)',
     url: 'https://asiaso.org/4/1c8af0f5bd2a283164bf176336a3b907',
     openOnLoad: false,
@@ -67,7 +71,7 @@ export const ADS: AdConfig[] = [
     network: 'adsterra',
     type: 'pop-under',
     placement: 'global',
-    enabled: true,
+    enabled: false,
     label: 'Adsterra Pop Under',
     url: 'https://ahuramazda.org/1/c93339dfa05cdfa73758c892ebcd226e',
     script: `<script data-cfasync="false" src="https://ahuramazda.org/1/c93339dfa05cdfa73758c892ebcd226e"></script>`,
@@ -155,7 +159,7 @@ export const ADS: AdConfig[] = [
     network: 'adsterra',
     type: 'social-bar',
     placement: 'global',
-    enabled: true,
+    enabled: false,
     label: 'Adsterra Social Bar',
     position: 'bottom',
     script: `<script data-cfasync="false" src="https://brijmohan.org/14/018dca526ec4db64d7e07f5ca21a4a25"></script>`,
@@ -177,6 +181,75 @@ export const ADS: AdConfig[] = [
     script: `
       // Paste Ad Maven social bar script here
     `,
+    maxPerDay: 0,
+  },
+
+  // -------------------------------------------------------------------------
+  // BANNER - Quiz page slot (added 1 Jan 2027, disabled for now)
+  // -------------------------------------------------------------------------
+  {
+    id: 'banner-quiz',
+    network: 'custom',
+    type: 'banner',
+    placement: 'quiz',
+    enabled: false,
+    label: 'Quiz Page Banner',
+    src: 'https://example.com/banner-300x250.jpg',
+    link: 'https://example.com',
+    width: 300,
+    height: 250,
+    alt: 'Advertisement',
+    maxPerDay: 0,
+  },
+
+  // -------------------------------------------------------------------------
+  // BANNER - Scanning page slot (added 1 Jan 2027, disabled for now)
+  // -------------------------------------------------------------------------
+  {
+    id: 'banner-scanning',
+    network: 'custom',
+    type: 'banner',
+    placement: 'scanning',
+    enabled: false,
+    label: 'Scanning Page Banner',
+    src: 'https://example.com/banner-300x250.jpg',
+    link: 'https://example.com',
+    width: 300,
+    height: 250,
+    alt: 'Advertisement',
+    maxPerDay: 0,
+  },
+
+  // -------------------------------------------------------------------------
+  // BANNER - Sticky bottom slot (added 1 Jan 2027, disabled for now)
+  // -------------------------------------------------------------------------
+  {
+    id: 'banner-sticky-bottom',
+    network: 'custom',
+    type: 'banner',
+    placement: 'sticky-bottom',
+    enabled: false,
+    label: 'Sticky Bottom Banner',
+    src: 'https://example.com/banner-320x50.jpg',
+    link: 'https://example.com',
+    width: 320,
+    height: 50,
+    alt: 'Advertisement',
+    maxPerDay: 0,
+  },
+
+  // -------------------------------------------------------------------------
+  // DIRECT LINK - Regenerate slot (added 1 Jan 2027, disabled for now)
+  // -------------------------------------------------------------------------
+  {
+    id: 'direct-link-regenerate',
+    network: 'custom',
+    type: 'direct-link',
+    placement: 'regenerate',
+    enabled: false,
+    label: 'Regenerate Direct Link',
+    url: 'https://example.com',
+    openOnLoad: false,
     maxPerDay: 0,
   },
 

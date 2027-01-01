@@ -2,6 +2,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { COUNTRIES, PREFERENCES } from '../constants';
 import { SupportedLanguage, TRANSLATIONS } from '../translations';
+import { AdManager } from '../ads';
 
 interface LandingViewProps {
   onStart: (country: string, preference: string, city?: string) => void;
@@ -356,6 +357,9 @@ const LandingView: React.FC<LandingViewProps> = ({ onStart, onLocationDetected, 
           <span>{t.landing.badges.active}</span>
         </div>
       </div>
+
+      {/* Landing banner slot (disabled in ads/config.ts for now) */}
+      <AdManager placement="landing" />
 
       {/* Testimonials Section */}
       <div className="p-6 md:p-8 bg-white border-t border-gray-100">

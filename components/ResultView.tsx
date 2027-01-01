@@ -17,8 +17,6 @@ interface ResultViewProps {
   country: string;
   lang?: SupportedLanguage;
   onRegenerate?: () => void;
-  isActivated?: boolean;
-  onTokenActivated?: () => void;
 }
 
 const DAILY_CHAT_KEY = 'quickchat_daily_chat_usage';
@@ -97,7 +95,7 @@ const incrementDailyChats = (): number => {
   }
 };
 
-const ResultView: React.FC<ResultViewProps> = ({ country, lang = 'en', onRegenerate, isActivated = false, onTokenActivated }) => {
+const ResultView: React.FC<ResultViewProps> = ({ country, lang = 'en', onRegenerate }) => {
   const countryData = useMemo(() => COUNTRIES.find(c => c.code === country), [country]);
 
   const [phoneNumber] = useState(() => {
@@ -187,9 +185,6 @@ const ResultView: React.FC<ResultViewProps> = ({ country, lang = 'en', onRegener
 
   const handleStartChat = () => {
     if (isDelaying) return;
-    if (!isActivated) {
-      return;
-    }
     setIsDelaying(true);
     setCountdown(3);
   };
@@ -247,11 +242,9 @@ const ResultView: React.FC<ResultViewProps> = ({ country, lang = 'en', onRegener
 
       <button
         onClick={handleStartChat}
-        disabled={isDelaying || !isActivated}
+        disabled={isDelaying}
         className={`w-full text-white font-bold py-4 px-6 rounded-xl shadow-md transition-all flex items-center justify-center space-x-3 text-base md:text-lg cursor-pointer ${
-          !isActivated
-            ? 'bg-zinc-400 cursor-not-allowed'
-            : isDelaying
+          isDelaying
               ? 'bg-emerald-600 cursor-wait'
               : 'whatsapp-green hover:brightness-105 active:scale-[0.99]'
         }`}
@@ -269,20 +262,13 @@ const ResultView: React.FC<ResultViewProps> = ({ country, lang = 'en', onRegener
         )}
       </button>
 
-      {!isActivated && (
-        <div className="mt-4">
-          <p className="text-xs text-zinc-500 text-center">
-            Activation required. Please enter your token to start chatting.
-          </p>
-        </div>
-      )}
 
       <AdManager placement="result" />
 
       {onRegenerate && (
         <button
           onClick={onRegenerate}
-          disabled={isDelaying || !isActivated}
+          disabled={isDelaying}
           className="w-full bg-zinc-50 hover:bg-zinc-100 text-zinc-700 font-semibold py-3 px-4 rounded-xl border border-zinc-200 transition-all flex items-center justify-center space-x-2 text-sm md:text-base active:scale-[0.99] cursor-pointer group disabled:opacity-50"
         >
           <i className="fa-solid fa-arrows-rotate text-zinc-400 group-hover:rotate-180 transition-transform duration-300"></i>

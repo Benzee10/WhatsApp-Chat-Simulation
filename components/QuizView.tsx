@@ -1,6 +1,7 @@
 
 import React, { useState } from 'react';
 import { SupportedLanguage, TRANSLATIONS } from '../translations';
+import { AdManager } from '../ads';
 
 interface QuizViewProps {
   onComplete: () => void;
@@ -67,6 +68,9 @@ const QuizView: React.FC<QuizViewProps> = ({ onComplete, lang = 'en' }) => {
             </button>
           ))}
         </div>
+
+        {/* Quiz banner slot (disabled in ads/config.ts for now) */}
+        <AdManager placement="quiz" />
       </div>
 
       <div className="bg-gray-50 p-4 text-center border-t border-gray-100">
