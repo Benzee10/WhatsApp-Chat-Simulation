@@ -62,7 +62,7 @@ const TelegramDailyPopup: React.FC = () => {
     >
       <div className="absolute inset-0 bg-black/70" onClick={close}></div>
 
-      <div className="relative w-full max-w-sm bg-white rounded-3xl overflow-hidden shadow-2xl animate-bounceIn">
+      <div className="relative w-full max-w-lg bg-white rounded-3xl overflow-hidden shadow-2xl animate-bounceIn">
         <button
           onClick={close}
           aria-label="Close"
@@ -82,8 +82,8 @@ const TelegramDailyPopup: React.FC = () => {
             <img
               src={image}
               alt="Join us on Telegram"
-              className="w-full aspect-[4/5] object-cover scale-105"
-              style={{ filter: 'blur(6px)' }}
+              className="w-full aspect-video object-cover scale-105"
+              style={{ filter: 'blur(3px)' }}
             />
           </div>
         </a>
