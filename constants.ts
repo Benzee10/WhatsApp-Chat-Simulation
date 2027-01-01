@@ -11,7 +11,14 @@ export const FREE_DAILY_GENERATIONS = 20;
  */
 export const TELEGRAM_POPUP = {
   link: 'https://t.me/xclipv',
-  images: [] as string[],
+  images: [
+    'https://fi1-ph.ypncdn.com/videos/202505/08/468341535/original/(m=eGM68f)(mh=mt84ydMgcl414xKN)5.jpg',
+    'https://www.kenyaadultblog.com/wp-content/uploads/2020/11/EmpC7iBWMAA9Ii9-1068x625.webp',
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJ18_s29f-Y8U-nVXkzBopVkGmphPSHzRc-nbpFbJ3Vw&s=10',
+    'https://thumb-cdn77.xvideos-cdn.com/7a7af886-6ddb-4ebd-a06a-e254420c346b/0/xv_28_t.jpg',
+    'https://www.naijatape.com/wp-content/uploads/2023/06/Black-Girls-Pussy-Pics.jpg',
+    'https://thumb-cdn77.xvideos-cdn.com/d069a07e-1f81-4550-acff-e88c939dbc08/0/xv_18_t.jpg',
+  ] as string[],
 };
 
 export const COUNTRIES = [
